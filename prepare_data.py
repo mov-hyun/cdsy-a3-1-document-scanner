@@ -15,6 +15,7 @@ IMAGE_DIR = Path(__file__).resolve().parent / "data" / "images"
 
 
 def extract(archive):
+    # 압축을 풀기 전에 ZIP 전체의 지문(SHA-256)을 비교해 보고서와 동일한 데이터로 평가하도록 한다.
     with archive.open("rb") as stream:
         digest = hashlib.sha256()
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -32,6 +33,7 @@ def extract(archive):
                 if dest.read_bytes() != image:
                     raise ValueError("기존 파일의 내용이 달라 중단합니다: " + str(dest))
             else:
+                # PNG를 끝까지 쓴 뒤 최종 파일명을 붙여, 쓰기가 중단돼도 불완전한 사진이 평가에 들어가지 않게 한다.
                 with tempfile.NamedTemporaryFile(dir=IMAGE_DIR, delete=False) as tmp:
                     tmp.write(image)
                 Path(tmp.name).replace(dest)

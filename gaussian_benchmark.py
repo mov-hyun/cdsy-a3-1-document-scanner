@@ -13,6 +13,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 def gaussian_kernel(size, sigma):
     axis = np.arange(size, dtype=np.float64) - size // 2
     weights = np.exp(-(axis ** 2) / (2 * sigma ** 2))
+    # 가중치 합을 1로 맞추면 균일한 밝기가 유지된다. 가로·세로 가중치를 곱해 2차원 커널을 만든다.
     weights /= weights.sum()
     return np.outer(weights, weights)
 
@@ -29,11 +30,13 @@ def blur_loop(gray, kernel):
 
 def blur_vectorized(gray, kernel):
     padded = np.pad(gray, len(kernel) // 2, mode="reflect")
+    # patches[y, x]는 한 픽셀 주변의 창이다. einsum은 모든 창에서 커널과 곱한 값을 i, j 두 축으로 합한다.
     patches = sliding_window_view(padded, kernel.shape)
     return np.einsum("yxij,ij->yx", patches, kernel)
 
 
 def measure(function, gray, kernel, repeats):
+    # 첫 호출은 예열에 쓰고, 이후 반복 측정의 중앙값으로 두 구현의 속도를 비교한다.
     function(gray, kernel)
     times = []
     for _ in range(repeats):

@@ -1,5 +1,8 @@
 """코디세이 A3-1 문서 스캐너. 이미지 배열은 OpenCV의 BGR 순서를 사용한다."""
 
+# 사진 한 장의 전체 처리 순서는 scan_document에서 볼 수 있다.
+# 사진 파일과 웹캠 프레임 모두 이 함수를 거치며, GUI는 각 단계의 결과를 별도 창에 표시한다.
+
 import argparse
 import os
 import sys
@@ -83,6 +86,7 @@ def preprocess_image(image: np.ndarray, blur: int = BLUR_DEFAULT) -> np.ndarray:
     _validate_bgr(image)
     _validate_blur(blur)
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    # 종이 표면의 잔무늬를 부드럽게 하면 다음 단계에서 불필요한 경계가 줄어든다.
     return cv2.GaussianBlur(gray, (blur, blur), 0)
 
 
@@ -93,10 +97,12 @@ def detect_edges(preprocessed: np.ndarray, low: float = LOW_DEFAULT,
             or preprocessed.ndim != 2 or preprocessed.size == 0):
         raise ValueError('엣지 검출에는 비어 있지 않은 2차원 uint8 회색조 영상이 필요합니다.')
     _validate_thresholds(low, high)
+    # Canny는 밝기 변화가 강한 경계를 찾고, 두 임계값 사이의 약한 경계는 강한 경계에 연결될 때 남긴다.
     return cv2.Canny(preprocessed, low, high)
 
 
 def candidate_maps(edges, small, edge_only):
+    # 종이 테두리에 난 작은 틈은 닫기 연산으로 이어질 수 있다. 원래 엣지와 연결한 엣지를 모두 검사한다.
     yield edges
     yield cv2.morphologyEx(edges, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     if edge_only:
@@ -107,6 +113,7 @@ def candidate_maps(edges, small, edge_only):
     otsu, _ = cv2.threshold(brightness, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     k = 2 * max(1, round(short / 160)) + 1
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    # Otsu가 사진의 밝기 분포에서 고른 값 주변도 시도해 불균일한 조명에서 후보를 더 얻는다.
     for threshold in (otsu - 20, otsu, otsu + 20):
         _, mask = cv2.threshold(brightness, threshold, 255, cv2.THRESH_BINARY)
         yield cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
@@ -119,11 +126,13 @@ def quadrilaterals(binary, min_area):
         if area < min_area:
             continue
         perimeter = cv2.arcLength(contour, True)
+        # 허용오차를 둘레에 비례시켜 크기가 다른 문서에도 같은 기준으로 윤곽을 단순화한다.
         for tolerance in (0.012, 0.02, 0.035):
             quad = cv2.approxPolyDP(contour, tolerance * perimeter, True)
             if len(quad) != 4 or not cv2.isContourConvex(quad):
                 continue
             quad_area = cv2.contourArea(quad)
+            # fit이 1에 가까울수록 네 점으로 단순화한 뒤에도 원래 윤곽의 면적이 잘 보존된다.
             fit = min(area, quad_area) / max(area, quad_area)
             if quad_area >= min_area and fit >= 0.85:
                 yield quad.reshape(4, 2), quad_area * fit
@@ -138,6 +147,7 @@ def boundary_evidence(quad, distance, gray):
     fractions = np.linspace(0.06, 0.94, 65).reshape(-1, 1, 1)
     samples = np.rint(quad + fractions * sides).astype(np.int32)
     xs, ys = samples[:, :, 0], samples[:, :, 1]
+    # 네 변을 따라 찍은 점 중 실제 Canny 경계 가까이에 있는 점의 비율을 구한다.
     support = np.mean(distance[ys, xs] < max(3, short * 0.006))
     if support < 0.10:
         return 0.0
@@ -149,20 +159,25 @@ def boundary_evidence(quad, distance, gray):
         px, py = np.rint(positions).astype(np.int32).transpose(2, 0, 1)
         return gray[py.clip(0, height - 1), px.clip(0, width - 1)].astype(np.int16)
 
+    # 변에 수직인 방향으로 조금씩 들어가고 나와서 종이 안팎의 밝기 차를 잰다.
     difference = np.abs(side_values(samples + offset) - side_values(samples - offset))
     contrast = np.mean(difference > 10)
     on_frame = (xs <= 2) | (xs >= width - 3) | (ys <= 2) | (ys >= height - 3)
+    # 한 변이 사진 가장자리와 길게 겹치면 화면 테두리를 문서로 오인했을 가능성이 커진다.
     frame_penalty = 1.0 - on_frame.mean(axis=0).max()
     return (0.25 + 0.75 * support) * (0.1 + 0.9 * contrast) * frame_penalty
 
 
 def find_document(edges, small, gray, edge_only):
     min_area = edges.size * MIN_AREA_FRACTION
+    # 거리 맵의 각 픽셀에는 가장 가까운 Canny 경계까지의 거리가 들어간다. 모든 후보가 이 맵을 공유한다.
     distance = None if edge_only else cv2.distanceTransform(np.uint8(edges == 0), cv2.DIST_L2, 3)
     best_score = 0.0
     best_quad = None
     for binary in candidate_maps(edges, small, edge_only):
         for quad, score in quadrilaterals(binary, min_area):
+            # 기본 점수는 면적 × 면적 일치도다. 실제 스캔은 네 변이 영상 경계선과 맞는 정도까지 반영하고,
+            # 평가용 edge_only는 기본 점수만 사용해 추가 규칙이 가져온 차이를 측정한다.
             if not edge_only:
                 score *= boundary_evidence(quad, distance, gray)
             if score > best_score:
@@ -188,7 +203,8 @@ def rectangle_ratio(corners, image_shape, distance_ratio):
         return distance_ratio
 
     if min(abs(dx), abs(dy)) > 0.035:
-        # 주점이 화면 중앙이고 픽셀이 정사각형이면 두 3차원 변의 내적이 0이다.
+        # 직사각형 종이의 가로·세로 변은 공간에서 직각이다. 주점이 화면 중앙이고 픽셀이 정사각형이라고
+        # 가정하면, 두 방향벡터의 내적이 0이 되도록 초점거리를 구할 수 있다.
         focal_sq = -np.dot(x_axis[:2], y_axis[:2]) / (dx * dy)
         if not 0.45 ** 2 < focal_sq < 1.4 ** 2:
             return distance_ratio
@@ -239,6 +255,7 @@ def rectify(image: np.ndarray, corners: np.ndarray) -> np.ndarray:
     output_size가 네 변에서 출력 크기를 추정하고 총 픽셀 수를 원본 면적으로 제한한다.
     """
     w, h = output_size(corners, image.shape)
+    # 기울어진 종이의 네 점을 출력 직사각형의 같은 모서리끼리 짝지어 변환 행렬을 구한다.
     target = np.float32([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]])
     matrix = cv2.getPerspectiveTransform(corners, target)
     # 픽셀 사이의 색은 선형 보간하고, 영상 경계에 걸린 샘플에는 가장자리 색을 쓴다.
@@ -250,6 +267,7 @@ def scan_document(image, blur=BLUR_DEFAULT, low=LOW_DEFAULT, high=HIGH_DEFAULT, 
     """BGR uint8 영상을 스캔한다. 문서 후보가 없으면 corners와 결과는 None이다."""
     _validate_bgr(image)
     height, width = image.shape[:2]
+    # 모서리 탐색은 긴 변 1,200픽셀 이내에서 수행한다. 작은 글씨를 살릴 수 있도록 변환에는 원본을 쓴다.
     scale = min(1.0, MAX_DETECTION_SIDE / max(height, width))
     size = (max(2, round(width * scale)), max(2, round(height * scale)))
     small = image if size == (width, height) else cv2.resize(image, size, interpolation=cv2.INTER_AREA)
@@ -258,9 +276,10 @@ def scan_document(image, blur=BLUR_DEFAULT, low=LOW_DEFAULT, high=HIGH_DEFAULT, 
     result = ScanResult(preprocessed, edges, image.copy())
     quad = find_document(edges, small, preprocessed, edge_only)
     if quad is None:
+        # 검출이 실패해도 중간 영상을 돌려주므로 사용자는 어느 단계에서 경계가 끊겼는지 볼 수 있다.
         return result
 
-    # cv2.resize는 픽셀 중심을 기준으로 좌표를 대응시킨다.
+    # 축소 영상에서 찾은 네 점을 원본 좌표로 되돌린다. ±0.5는 두 영상의 픽셀 중심을 맞춘다.
     ratios = np.float32([width / size[0], height / size[1]])
     result.corners = order_corners((quad.astype(np.float32) + 0.5) * ratios - 0.5)
     line = max(2, round(max(height, width) / 400))
@@ -270,6 +289,7 @@ def scan_document(image, blur=BLUR_DEFAULT, low=LOW_DEFAULT, high=HIGH_DEFAULT, 
         cv2.circle(result.overlay, tuple(point), 2 * line, (40, 220, 255), -1, cv2.LINE_AA)
     result.warped = rectify(image, result.corners)
     warped_gray = cv2.cvtColor(result.warped, cv2.COLOR_BGR2GRAY)
+    # 주변 31×31 픽셀의 가우시안 가중평균에서 9를 뺀 값을 문턱값으로 써서 부분적인 그림자에 대응한다.
     result.scanned = cv2.adaptiveThreshold(warped_gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
                                            cv2.THRESH_BINARY, 31, 9)
     return result
@@ -282,6 +302,7 @@ def save_scan(path, image) -> Path:
     if suffix not in OUTPUT_FORMATS:
         raise ValueError('출력 파일의 확장자는 .png, .jpg, .jpeg 또는 .pdf여야 합니다.')
     path.parent.mkdir(parents=True, exist_ok=True)
+    # 같은 폴더의 임시 파일에 먼저 기록한다. 인코딩과 쓰기가 끝나야 최종 경로의 파일을 교체한다.
     temporary = tempfile.NamedTemporaryFile(dir=path.parent, suffix=suffix, delete=False)
     try:
         with temporary:
@@ -331,10 +352,12 @@ def open_windows(blur, low, high):
 
 
 def read_controls(previous):
+    # 트랙바의 한 칸은 커널 한 단계다. 0, 1, 2칸을 홀수 크기 1, 3, 5로 바꾼다.
     blur = 2 * cv2.getTrackbarPos(BLUR_CONTROL, CONTROLS) + 1
     low = cv2.getTrackbarPos(LOW_CONTROL, CONTROLS)
     high = cv2.getTrackbarPos(HIGH_CONTROL, CONTROLS)
     if low >= high:
+        # 직전 하한과 현재 하한을 비교해 사용자가 움직인 쪽을 파악하고 두 문턱값의 순서를 복구한다.
         if low != previous[1]:
             low = min(low, 254)
             high = low + 1
@@ -370,6 +393,7 @@ def interactive(image, output, params, camera=None):
                 if not ok:
                     raise OSError('웹캠 프레임을 읽을 수 없습니다. 카메라 연결과 다른 앱의 사용 여부를 확인하세요.')
             params = read_controls(params)
+            # 사진은 처음 열거나 설정을 바꿀 때만 다시 스캔한다. 웹캠은 매번 새로운 프레임을 스캔한다.
             if camera is not None or params != last_params:
                 result = scan_document(image, *params)
                 display(image, result, params)

@@ -14,8 +14,8 @@ import numpy as np
 from scanner import BLUR_DEFAULT, HIGH_DEFAULT, LOW_DEFAULT, scan_document
 
 
-# Each trial changes either the Canny thresholds together or the blur size.
-# The baseline is the default interactive scanner configuration.
+# 각 튜플은 (블러 커널 크기, Canny 하한, Canny 상한)이다.
+# 기본 설정에서 블러만 바꾸거나 두 임계값만 함께 바꿔 어느 쪽이 결과에 영향을 줬는지 비교한다.
 SETTINGS = {
     "default": (BLUR_DEFAULT, LOW_DEFAULT, HIGH_DEFAULT),
     "canny_5_15": (5, 5, 15),
@@ -28,8 +28,8 @@ SETTINGS = {
     "blur_9": (9, 50, 150),
     "blur_15": (15, 50, 150),
 }
-# These two settings test an interaction seen in a follow-up exploration.
-# Keep them separate from the original ten-setting comparison.
+# 후속 실험에서는 Canny를 100/220으로 고정해 블러 크기에 따라 두 사진의 성공 여부가 뒤바뀌는지 본다.
+# 이 두 설정의 결과는 최초 10개 설정과 별도의 CSV에 기록한다.
 CROSSOVER = {
     "crossover_blur_1": (1, 100, 220),
     "crossover_blur_11": (11, 100, 220),
@@ -42,6 +42,7 @@ TOLERANCE = 0.03
 
 def read_reference(row, width, height):
     fields = [row[key].strip() for key in CORNER_COLUMNS]
+    # 좌표 여덟 칸을 모두 비운 사진은 네 꼭짓점을 판독할 수 없는 사례다. 일부만 비면 기록 오류다.
     if not any(fields):
         return None
     if not all(fields):
@@ -59,7 +60,7 @@ def mean_diagonal(points):
 
 
 def border_contrast(gray, ref):
-    """Median absolute gray-level difference just inside/outside the paper edges."""
+    """기준 사각형의 각 변에서 종이 안쪽과 바깥쪽 밝기를 짝지어 재고, 차이의 절댓값 중앙값을 구한다."""
     if ref is None:
         return ""
     height, width = gray.shape
@@ -85,12 +86,14 @@ def score(result, reference):
     if result.corners is None:
         return "no_quad", ""
     predicted = np.asarray(result.corners).reshape(4, 2)
-    # Ignore which vertex starts a clockwise cycle, but preserve the winding:
-    # a mirrored or crossed result should not pass.
+    # 같은 모서리부터 비교하도록 기준점 네 개의 시작점만 옮긴다. 점이 도는 방향은 유지한다.
+    # 가장 멀리 빗나간 꼭짓점으로 판정하므로 한쪽 귀퉁이만 잘린 경우도 오차에 드러난다.
     max_distance = min(
         np.max(np.linalg.norm(predicted - np.roll(reference, shift, axis=0), axis=1))
         for shift in range(4)
     )
+    # 사진 속 문서의 크기가 달라도 비교할 수 있게 기준 사각형의 평균 대각선 길이로 나눈다.
+    # 스캔본이 생성되고 이 비율이 3% 이하여야 성공이다.
     error = max_distance / mean_diagonal(reference)
     if not valid_scan:
         status = "no_scan"
@@ -116,8 +119,7 @@ def thumbnail(image, width=295, height=225, reference=None, prediction=None):
     h, w = image.shape[:2]
     scale = min(width / w, height / h)
     dw, dh = max(1, round(w * scale)), max(1, round(h * scale))
-    # Public audit images retain geometry without reproducing document text.
-    # Average to at most 32 cells along the longer side before showing the result.
+    # 공개 검토 그림은 긴 변을 최대 32칸으로 줄여 글자를 흐리게 한 뒤, 기준선과 검출선을 겹쳐 보여 준다.
     cell_scale = min(1, 32 / max(w, h))
     coarse = cv2.resize(image, (max(1, round(w * cell_scale)), max(1, round(h * cell_scale))),
                         interpolation=cv2.INTER_AREA)
@@ -135,7 +137,7 @@ def thumbnail(image, width=295, height=225, reference=None, prediction=None):
 
 def audit_row(image, reference, result, sample_id, outcome):
     overlay = thumbnail(image, reference=reference, prediction=result.corners)
-    # Brighten the binned edge density so sparse outlines remain visible.
+    # 축소하면 가느다란 엣지가 어두워지므로 검토 그림에서만 밝기를 높인다.
     edges = np.sqrt(thumbnail(result.edges) / 255.0) * 255
     panels = np.hstack([overlay, edges.astype(np.uint8), thumbnail(result.scanned)])
     title = np.full((32, panels.shape[1], 3), 255, dtype=np.uint8)
@@ -158,7 +160,7 @@ def plot_histograms(output, histograms, rows):
     palette = {name: colors(i % 10) for i, name in enumerate(names)}
     fig, axes = plt.subplots((len(rows) + 3) // 4, 4, figsize=(13, 2.1 * ((len(rows) + 3) // 4)),
                              sharex=True, squeeze=False, constrained_layout=True)
-    # Aggregate four adjacent intensities to make curves legible at thumbnail size.
+    # 밝기 0~255를 네 단계씩 묶고 각 사진의 전체 픽셀 수로 나눠 서로 다른 해상도의 분포를 비교한다.
     gray = np.arange(64) * 4 + 1.5
     percentages = 100 * histograms.reshape(len(rows), 64, 4).sum(axis=2) / histograms.sum(axis=1)[:, None]
     for axis, row, values in zip(axes.flat, rows, percentages):
@@ -202,6 +204,7 @@ def summaries(rows):
         group = rows if name == "ALL" else [r for r in rows if r["condition"] == name]
         successes = sum(r["outcome"] == "success" for r in group)
         unverified = sum(r["outcome"] == "unverifiable" for r in group)
+        # 전체 사진 중 성공을 확인한 비율과, 기준점이 있는 사진 안에서의 성공률을 모두 기록한다.
         eligible = len(group) - unverified
         summary.append(dict(condition=name, total=len(group), success=successes, failure=eligible - successes,
                             unverifiable=unverified, eligible=eligible,
@@ -217,7 +220,7 @@ def evaluate(images_dir, annotation_file, output):
         raise ValueError("Annotations must have one row per unique image.")
     output.mkdir(parents=True, exist_ok=True)
     baseline, trials, histograms, panels, rule_comparison, crossover = [], [], [], [], [], []
-    # The report compares one attempted adjustment on each of its three failure cases.
+    # 보고서의 실패 사례 3장은 기본 설정과 아래 설정의 검출선을 나란히 그린다.
     adjustments = {"08": "canny_5_15", "15": "blur_15", "19": "canny_15_45"}
     comparisons = []
     for index, row in enumerate(annotations, start=1):
@@ -232,6 +235,7 @@ def evaluate(images_dir, annotation_file, output):
         p10, p90 = np.percentile(gray, [10, 90])
         sample_id = row.get("sample_id") or f"{index:02d}"
         identity = dict(sample_id=sample_id, filename=filename, condition=row["condition"])
+        # 같은 사진과 기본 설정에서 밝기 마스크·경계 점수를 추가하기 전후의 검출 결과를 비교한다.
         simple_result = scan_document(image, edge_only=True)
         simple_outcome, simple_error = score(simple_result, reference)
         for setting, (blur, low, high) in {**SETTINGS, **CROSSOVER}.items():

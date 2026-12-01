@@ -44,6 +44,7 @@ def project(paper, angle):
     x, y = (src - [(w - 1) / 2, (h - 1) / 2]).T
     theta = np.radians(angle)
     z = 650 - x * np.sin(theta)
+    # 깊이 z로 나누면 카메라에 가까운 쪽이 더 크게 보인다. dst는 합성 사진에서의 실제 네 모서리다.
     dst = np.column_stack((FRAME_W / 2 + 650 * x * np.cos(theta) / z,
                            FRAME_H / 2 + 650 * y / z)).astype(np.float32)
     return src, dst
@@ -60,6 +61,7 @@ def render(paper, index, condition):
         # 문서보다 넓은 사각 프레임이 배경에 함께 놓인 조건.
         cv2.rectangle(frame, (74, 44), (FRAME_W - 73, FRAME_H - 53), (157, 168, 179), 8)
     size = (FRAME_W, FRAME_H)
+    # 종이와 같은 방식으로 마스크를 투영해 종이 안쪽에는 문서를, 바깥에는 배경을 남긴다.
     mask = cv2.warpPerspective(np.full(paper.shape[:2], 255, np.uint8), transform, size)
     content = cv2.warpPerspective(paper, transform, size, borderMode=cv2.BORDER_REPLICATE)
     alpha = mask[:, :, None].astype(np.float32) / 255
@@ -102,12 +104,14 @@ def main():
         paper = make_paper(title, width, height)
         for condition in CONDITIONS:
             image, reference, angle = render(paper, index, condition)
+            # 스캐너에는 사진만 넣고, 생성할 때 얻은 기준 좌표는 검출이 끝난 뒤 채점에만 쓴다.
             result = scan_document(image)
             outcome, error = score(result, reference)
             ratio_error = ""
             distance_error = ""
             if result.scanned is not None:
                 h, w = result.scanned.shape
+                # 원본 종이의 가로/세로 비율을 알고 있어, 같은 네 점에서 보정한 결과와 변 길이만 쓴 결과를 비교할 수 있다.
                 ratio_error = round(100 * abs((w / h) / (width / height) - 1), 2)
                 sides = np.linalg.norm(np.roll(result.corners, -1, axis=0) - result.corners, axis=1)
                 old_w = round(float(max(sides[0], sides[2]))) + 1
