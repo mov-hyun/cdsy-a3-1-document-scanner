@@ -57,11 +57,43 @@ def order_corners(points):
     return np.roll(ring, -first, axis=0)
 
 
-def validate_parameters(blur, low, high):
-    if blur not in range(1, 32, 2):
+def _validate_blur(blur):
+    if isinstance(blur, bool) or not isinstance(blur, (int, np.integer)) or blur not in range(1, 32, 2):
         raise ValueError('블러 커널은 1~31 사이의 홀수여야 합니다.')
+
+
+def _validate_thresholds(low, high):
     if not 0 <= low < high <= 255:
         raise ValueError('Canny 임계값은 0 ≤ low < high ≤ 255여야 합니다.')
+
+
+def validate_parameters(blur, low, high):
+    _validate_blur(blur)
+    _validate_thresholds(low, high)
+
+
+def _validate_bgr(image):
+    if (not isinstance(image, np.ndarray) or image.dtype != np.uint8
+            or image.ndim != 3 or image.shape[2] != 3 or min(image.shape[:2]) < 2):
+        raise ValueError('가로·세로 2픽셀 이상의 BGR uint8 이미지가 필요합니다.')
+
+
+def preprocess_image(image: np.ndarray, blur: int = BLUR_DEFAULT) -> np.ndarray:
+    """BGR uint8 사진을 회색조로 바꾸고 홀수 커널로 블러 처리한다. 높이와 너비는 유지한다."""
+    _validate_bgr(image)
+    _validate_blur(blur)
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    return cv2.GaussianBlur(gray, (blur, blur), 0)
+
+
+def detect_edges(preprocessed: np.ndarray, low: float = LOW_DEFAULT,
+                 high: float = HIGH_DEFAULT) -> np.ndarray:
+    """회색조 uint8 영상에 Canny를 적용해 같은 크기의 엣지 맵(0 또는 255)을 반환한다."""
+    if (not isinstance(preprocessed, np.ndarray) or preprocessed.dtype != np.uint8
+            or preprocessed.ndim != 2 or preprocessed.size == 0):
+        raise ValueError('엣지 검출에는 비어 있지 않은 2차원 uint8 회색조 영상이 필요합니다.')
+    _validate_thresholds(low, high)
+    return cv2.Canny(preprocessed, low, high)
 
 
 def candidate_maps(edges, small, edge_only):
@@ -201,26 +233,28 @@ def output_size(corners, image_shape):
     return w, h
 
 
-def rectify(image, corners):
+def rectify(image: np.ndarray, corners: np.ndarray) -> np.ndarray:
+    """원본과 좌상·우상·우하·좌하 순서의 float32 좌표 (4, 2)를 받아 정면 영상을 반환한다.
+
+    output_size가 네 변에서 출력 크기를 추정하고 총 픽셀 수를 원본 면적으로 제한한다.
+    """
     w, h = output_size(corners, image.shape)
     target = np.float32([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]])
     matrix = cv2.getPerspectiveTransform(corners, target)
-    return cv2.warpPerspective(image, matrix, (w, h), borderMode=cv2.BORDER_REPLICATE)
+    # 픽셀 사이의 색은 선형 보간하고, 영상 경계에 걸린 샘플에는 가장자리 색을 쓴다.
+    return cv2.warpPerspective(image, matrix, (w, h), flags=cv2.INTER_LINEAR,
+                               borderMode=cv2.BORDER_REPLICATE)
 
 
 def scan_document(image, blur=BLUR_DEFAULT, low=LOW_DEFAULT, high=HIGH_DEFAULT, *, edge_only=False):
     """BGR uint8 영상을 스캔한다. 문서 후보가 없으면 corners와 결과는 None이다."""
-    validate_parameters(blur, low, high)
-    if (not isinstance(image, np.ndarray) or image.dtype != np.uint8
-            or image.ndim != 3 or image.shape[2] != 3 or min(image.shape[:2]) < 2):
-        raise ValueError('가로·세로 2픽셀 이상의 BGR uint8 이미지가 필요합니다.')
+    _validate_bgr(image)
     height, width = image.shape[:2]
     scale = min(1.0, MAX_DETECTION_SIDE / max(height, width))
     size = (max(2, round(width * scale)), max(2, round(height * scale)))
     small = image if size == (width, height) else cv2.resize(image, size, interpolation=cv2.INTER_AREA)
-    gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
-    preprocessed = cv2.GaussianBlur(gray, (blur, blur), 0)
-    edges = cv2.Canny(preprocessed, low, high)
+    preprocessed = preprocess_image(small, blur)
+    edges = detect_edges(preprocessed, low, high)
     result = ScanResult(preprocessed, edges, image.copy())
     quad = find_document(edges, small, preprocessed, edge_only)
     if quad is None:
@@ -241,7 +275,8 @@ def scan_document(image, blur=BLUR_DEFAULT, low=LOW_DEFAULT, high=HIGH_DEFAULT, 
     return result
 
 
-def save_scan(path, image):
+def save_scan(path, image) -> Path:
+    """저장이 끝난 경로를 반환한다. 인코딩 또는 파일 쓰기에 실패하면 예외를 전파한다."""
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix not in OUTPUT_FORMATS:
@@ -264,6 +299,7 @@ def save_scan(path, image):
         if os.path.exists(temporary.name):
             os.unlink(temporary.name)
     print('스캔본 저장:', path)
+    return path
 
 
 STAGES = ('1 Original', '2 Preprocessed', '3 Edges', '4 Contours', '5 Result')
@@ -332,12 +368,13 @@ def interactive(image, output, params, camera=None):
             if camera is not None:
                 ok, image = camera.read()
                 if not ok:
-                    raise OSError('웹캠 프레임을 읽을 수 없습니다.')
+                    raise OSError('웹캠 프레임을 읽을 수 없습니다. 카메라 연결과 다른 앱의 사용 여부를 확인하세요.')
             params = read_controls(params)
             if camera is not None or params != last_params:
                 result = scan_document(image, *params)
                 display(image, result, params)
                 last_params = params
+            # 영상 처리 후 키를 기다리므로 웹캠 갱신 주기에는 처리 시간도 포함된다.
             key = cv2.waitKey(30) & 0xff
             if key in (ord('q'), ord('Q'), 27):
                 break
@@ -380,17 +417,17 @@ def main(argv=None):
                 camera.release()
             return 0
         if not args.image.is_file():
-            raise ValueError('입력 파일을 찾을 수 없습니다: {}'.format(args.image))
+            raise ValueError('입력 파일을 찾을 수 없습니다: {}. 경로와 파일명을 확인하세요.'.format(args.image))
         output = args.output or args.image.with_name(args.image.stem + '_scanned.png')
         if output.resolve() == args.image.resolve() or (output.exists() and output.samefile(args.image)):
             raise ValueError('원본과 출력 경로가 같습니다. 다른 출력 경로를 선택하세요.')
         image = cv2.imread(str(args.image), cv2.IMREAD_COLOR)
         if image is None:
-            raise ValueError('이미지를 해석할 수 없습니다: {}'.format(args.image))
+            raise ValueError('이미지를 해석할 수 없습니다: {}. 사진을 열 수 있는지 확인하거나 PNG/JPG로 저장해 보세요.'.format(args.image))
         if args.headless:
             result = scan_document(image, *params)
             if result.scanned is None:
-                print('문서의 네 꼭짓점을 검출하지 못했습니다.', file=sys.stderr)
+                print('문서의 네 꼭짓점을 검출하지 못했습니다. --blur, --low, --high 값을 조정해 보세요.', file=sys.stderr)
                 return 2
             save_scan(output, result.scanned)
         else:
