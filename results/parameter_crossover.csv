@@ -1,0 +1,41 @@
+sample_id,filename,condition,setting,blur,low,high,outcome,detected,max_corner_error_pct,edge_density_pct
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,crossover_blur_1,1,100,220,unverifiable,0,,9.715
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,crossover_blur_11,11,100,220,unverifiable,0,,1.785
+02,광택 테이블 위 한국어 거래명세서.png,shadow,crossover_blur_1,1,100,220,unverifiable,1,,4.767
+02,광택 테이블 위 한국어 거래명세서.png,shadow,crossover_blur_11,11,100,220,unverifiable,1,,0.48
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,crossover_blur_1,1,100,220,unverifiable,1,,5.627
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,crossover_blur_11,11,100,220,unverifiable,0,,0.619
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,crossover_blur_1,1,100,220,unverifiable,1,,4.817
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,crossover_blur_11,11,100,220,unverifiable,1,,0.369
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,crossover_blur_1,1,100,220,unverifiable,1,,11.581
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,crossover_blur_11,11,100,220,unverifiable,1,,1.633
+06,깔끔한 서비스 이용 신청서-1.png,easy,crossover_blur_1,1,100,220,success,1,0.0845,4.632
+06,깔끔한 서비스 이용 신청서-1.png,easy,crossover_blur_11,11,100,220,no_quad,0,,0.756
+07,나무 책상 위 장보기 영수증-1.png,complex,crossover_blur_1,1,100,220,wrong_corners,1,18.5062,15.964
+07,나무 책상 위 장보기 영수증-1.png,complex,crossover_blur_11,11,100,220,success,1,0.1408,0.915
+08,대리석 위 마켓365 영수증-6.png,shadow,crossover_blur_1,1,100,220,no_quad,0,,2.064
+08,대리석 위 마켓365 영수증-6.png,shadow,crossover_blur_11,11,100,220,no_quad,0,,0.21
+09,마켓24 서울역점 구매 영수증-2.png,tilt,crossover_blur_1,1,100,220,success,1,0.6989,2.269
+09,마켓24 서울역점 구매 영수증-2.png,tilt,crossover_blur_11,11,100,220,success,1,0.6989,0.679
+10,중앙병원 진료 신청서-5.png,shadow,crossover_blur_1,1,100,220,unverifiable,1,,3.624
+10,중앙병원 진료 신청서-5.png,shadow,crossover_blur_11,11,100,220,unverifiable,1,,0.491
+11,책상 위 진단서와 파란 펜-5.png,complex,crossover_blur_1,1,100,220,unverifiable,0,,6.424
+11,책상 위 진단서와 파란 펜-5.png,complex,crossover_blur_11,11,100,220,unverifiable,0,,0.753
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,crossover_blur_1,1,100,220,success,1,0.1118,8.857
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,crossover_blur_11,11,100,220,no_quad,0,,3.913
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,crossover_blur_1,1,100,220,success,1,0.3156,4.722
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,crossover_blur_11,11,100,220,success,1,2.9581,3.467
+14,코디세이 동료평가 운영 안내문-3.png,tilt,crossover_blur_1,1,100,220,unverifiable,1,,4.494
+14,코디세이 동료평가 운영 안내문-3.png,tilt,crossover_blur_11,11,100,220,unverifiable,0,,0.697
+15,코디세이 랩 홍길동 명함-3.png,tilt,crossover_blur_1,1,100,220,wrong_corners,1,11.0399,4.541
+15,코디세이 랩 홍길동 명함-3.png,tilt,crossover_blur_11,11,100,220,wrong_corners,1,11.0399,0.496
+16,패턴 매트 위 배송 운송장-6.png,complex,crossover_blur_1,1,100,220,success,1,0.6282,12.306
+16,패턴 매트 위 배송 운송장-6.png,complex,crossover_blur_11,11,100,220,success,1,0.6282,0.722
+17,프로그램 참가 신청서 문서-3.png,tilt,crossover_blur_1,1,100,220,unverifiable,1,,5.032
+17,프로그램 참가 신청서 문서-3.png,tilt,crossover_blur_11,11,100,220,unverifiable,1,,0.377
+18,한국어 교육과정 신청서 양식-1.png,other,crossover_blur_1,1,100,220,unverifiable,1,,5.59
+18,한국어 교육과정 신청서 양식-1.png,other,crossover_blur_11,11,100,220,unverifiable,0,,2.197
+19,현실적인 한국어 검사 보고서-2.png,shadow,crossover_blur_1,1,100,220,wrong_corners,1,22.3165,4.697
+19,현실적인 한국어 검사 보고서-2.png,shadow,crossover_blur_11,11,100,220,wrong_corners,1,22.3165,0.681
+20,홍길동 교육 이수 확인서-5.png,easy,crossover_blur_1,1,100,220,success,1,0.1461,3.212
+20,홍길동 교육 이수 확인서-5.png,easy,crossover_blur_11,11,100,220,no_quad,0,,1.095

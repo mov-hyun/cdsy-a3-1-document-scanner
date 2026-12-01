@@ -1,0 +1,21 @@
+sample_id,filename,condition,edge_only,full_rules,edge_only_error_pct,full_rules_error_pct
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,unverifiable,unverifiable,,
+02,광택 테이블 위 한국어 거래명세서.png,shadow,unverifiable,unverifiable,,
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,unverifiable,unverifiable,,
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,unverifiable,unverifiable,,
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,unverifiable,unverifiable,,
+06,깔끔한 서비스 이용 신청서-1.png,easy,success,success,0.108,0.108
+07,나무 책상 위 장보기 영수증-1.png,complex,wrong_corners,success,19.5285,0.2704
+08,대리석 위 마켓365 영수증-6.png,shadow,no_quad,no_quad,,
+09,마켓24 서울역점 구매 영수증-2.png,tilt,no_quad,success,,0.6989
+10,중앙병원 진료 신청서-5.png,shadow,unverifiable,unverifiable,,
+11,책상 위 진단서와 파란 펜-5.png,complex,unverifiable,unverifiable,,
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,success,success,0.1643,0.1643
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,success,success,0.3156,0.3156
+14,코디세이 동료평가 운영 안내문-3.png,tilt,unverifiable,unverifiable,,
+15,코디세이 랩 홍길동 명함-3.png,tilt,wrong_corners,wrong_corners,11.161,11.161
+16,패턴 매트 위 배송 운송장-6.png,complex,wrong_corners,success,19.083,0.6282
+17,프로그램 참가 신청서 문서-3.png,tilt,unverifiable,unverifiable,,
+18,한국어 교육과정 신청서 양식-1.png,other,unverifiable,unverifiable,,
+19,현실적인 한국어 검사 보고서-2.png,shadow,wrong_corners,wrong_corners,36.0642,22.3165
+20,홍길동 교육 이수 확인서-5.png,easy,success,success,0.0973,0.0973

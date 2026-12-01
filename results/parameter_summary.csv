@@ -1,0 +1,11 @@
+setting,condition,total,success,failure,unverifiable,eligible,confirmed_pct_of_all,success_pct_of_eligible
+default,ALL,20,7,3,10,10,35.0,70.0
+canny_5_15,ALL,20,7,3,10,10,35.0,70.0
+canny_15_45,ALL,20,8,2,10,10,40.0,80.0
+canny_30_90,ALL,20,7,3,10,10,35.0,70.0
+canny_80_180,ALL,20,7,3,10,10,35.0,70.0
+canny_120_240,ALL,20,7,3,10,10,35.0,70.0
+blur_1,ALL,20,8,2,10,10,40.0,80.0
+blur_3,ALL,20,7,3,10,10,35.0,70.0
+blur_9,ALL,20,7,3,10,10,35.0,70.0
+blur_15,ALL,20,4,6,10,10,20.0,40.0

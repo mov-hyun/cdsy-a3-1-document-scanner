@@ -1,0 +1,201 @@
+sample_id,filename,condition,setting,blur,low,high,outcome,detected,max_corner_error_pct,edge_density_pct
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,default,5,50,150,unverifiable,0,,7.552
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,canny_5_15,5,5,15,unverifiable,0,,17.391
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,canny_15_45,5,15,45,unverifiable,0,,11.956
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,canny_30_90,5,30,90,unverifiable,0,,9.95
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,canny_80_180,5,80,180,unverifiable,0,,6.945
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,canny_120_240,5,120,240,unverifiable,0,,6.061
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,blur_1,1,50,150,unverifiable,0,,11.306
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,blur_3,3,50,150,unverifiable,1,,9.836
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,blur_9,9,50,150,unverifiable,0,,5.264
+01,홍길동 문서 촬영 테스트 콜라주-2.png,other,blur_15,15,50,150,unverifiable,0,,1.89
+02,광택 테이블 위 한국어 거래명세서.png,shadow,default,5,50,150,unverifiable,1,,4.526
+02,광택 테이블 위 한국어 거래명세서.png,shadow,canny_5_15,5,5,15,unverifiable,1,,9.005
+02,광택 테이블 위 한국어 거래명세서.png,shadow,canny_15_45,5,15,45,unverifiable,1,,6.896
+02,광택 테이블 위 한국어 거래명세서.png,shadow,canny_30_90,5,30,90,unverifiable,1,,5.272
+02,광택 테이블 위 한국어 거래명세서.png,shadow,canny_80_180,5,80,180,unverifiable,1,,4.051
+02,광택 테이블 위 한국어 거래명세서.png,shadow,canny_120_240,5,120,240,unverifiable,1,,3.201
+02,광택 테이블 위 한국어 거래명세서.png,shadow,blur_1,1,50,150,unverifiable,1,,5.876
+02,광택 테이블 위 한국어 거래명세서.png,shadow,blur_3,3,50,150,unverifiable,1,,4.893
+02,광택 테이블 위 한국어 거래명세서.png,shadow,blur_9,9,50,150,unverifiable,1,,2.698
+02,광택 테이블 위 한국어 거래명세서.png,shadow,blur_15,15,50,150,unverifiable,1,,0.543
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,default,5,50,150,unverifiable,1,,5.254
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,canny_5_15,5,5,15,unverifiable,1,,17.567
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,canny_15_45,5,15,45,unverifiable,1,,9.646
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,canny_30_90,5,30,90,unverifiable,1,,6.899
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,canny_80_180,5,80,180,unverifiable,1,,4.265
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,canny_120_240,5,120,240,unverifiable,1,,2.774
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,blur_1,1,50,150,unverifiable,1,,7.318
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,blur_3,3,50,150,unverifiable,1,,6.051
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,blur_9,9,50,150,unverifiable,1,,2.421
+03,교육 과정 참가 신청서와 문구류가 놓인 책상-4.png,complex,blur_15,15,50,150,unverifiable,0,,0.622
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,default,5,50,150,unverifiable,1,,4.214
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,canny_5_15,5,5,15,unverifiable,1,,23.517
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,canny_15_45,5,15,45,unverifiable,1,,13.715
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,canny_30_90,5,30,90,unverifiable,1,,6.396
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,canny_80_180,5,80,180,unverifiable,1,,3.49
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,canny_120_240,5,120,240,unverifiable,1,,2.338
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,blur_1,1,50,150,unverifiable,1,,9.451
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,blur_3,3,50,150,unverifiable,1,,5.024
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,blur_9,9,50,150,unverifiable,1,,2.039
+04,교육 프로그램 신청서가 놓인 책상-4.png,complex,blur_15,15,50,150,unverifiable,1,,0.472
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,default,5,50,150,unverifiable,1,,9.775
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,canny_5_15,5,5,15,unverifiable,1,,25.255
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,canny_15_45,5,15,45,unverifiable,1,,13.85
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,canny_30_90,5,30,90,unverifiable,1,,10.785
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,canny_80_180,5,80,180,unverifiable,1,,9.417
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,canny_120_240,5,120,240,unverifiable,1,,8.757
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,blur_1,1,50,150,unverifiable,1,,12.558
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,blur_3,3,50,150,unverifiable,1,,10.946
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,blur_9,9,50,150,unverifiable,1,,7.716
+05,구겨진 코디세이 동료평가 운영 기준서-4.png,complex,blur_15,15,50,150,unverifiable,1,,1.717
+06,깔끔한 서비스 이용 신청서-1.png,easy,default,5,50,150,success,1,0.108,4.69
+06,깔끔한 서비스 이용 신청서-1.png,easy,canny_5_15,5,5,15,success,1,0.2169,6.975
+06,깔끔한 서비스 이용 신청서-1.png,easy,canny_15_45,5,15,45,success,1,0.2169,5.027
+06,깔끔한 서비스 이용 신청서-1.png,easy,canny_30_90,5,30,90,success,1,0.2086,4.901
+06,깔끔한 서비스 이용 신청서-1.png,easy,canny_80_180,5,80,180,success,1,0.108,4.212
+06,깔끔한 서비스 이용 신청서-1.png,easy,canny_120_240,5,120,240,success,1,0.108,3.185
+06,깔끔한 서비스 이용 신청서-1.png,easy,blur_1,1,50,150,success,1,0.0845,4.823
+06,깔끔한 서비스 이용 신청서-1.png,easy,blur_3,3,50,150,success,1,0.0845,4.893
+06,깔끔한 서비스 이용 신청서-1.png,easy,blur_9,9,50,150,success,1,0.1483,2.151
+06,깔끔한 서비스 이용 신청서-1.png,easy,blur_15,15,50,150,no_quad,0,,0.768
+07,나무 책상 위 장보기 영수증-1.png,complex,default,5,50,150,success,1,0.2704,13.725
+07,나무 책상 위 장보기 영수증-1.png,complex,canny_5_15,5,5,15,success,1,0.3,22.771
+07,나무 책상 위 장보기 영수증-1.png,complex,canny_15_45,5,15,45,success,1,0.2704,18.48
+07,나무 책상 위 장보기 영수증-1.png,complex,canny_30_90,5,30,90,success,1,0.2704,17.055
+07,나무 책상 위 장보기 영수증-1.png,complex,canny_80_180,5,80,180,success,1,0.2704,9.764
+07,나무 책상 위 장보기 영수증-1.png,complex,canny_120_240,5,120,240,success,1,0.2704,5.208
+07,나무 책상 위 장보기 영수증-1.png,complex,blur_1,1,50,150,success,1,0.2704,19.134
+07,나무 책상 위 장보기 영수증-1.png,complex,blur_3,3,50,150,success,1,0.2704,16.804
+07,나무 책상 위 장보기 영수증-1.png,complex,blur_9,9,50,150,success,1,0.1708,4.075
+07,나무 책상 위 장보기 영수증-1.png,complex,blur_15,15,50,150,success,1,0.2291,0.839
+08,대리석 위 마켓365 영수증-6.png,shadow,default,5,50,150,no_quad,0,,2.147
+08,대리석 위 마켓365 영수증-6.png,shadow,canny_5_15,5,5,15,no_quad,0,,16.172
+08,대리석 위 마켓365 영수증-6.png,shadow,canny_15_45,5,15,45,no_quad,0,,5.33
+08,대리석 위 마켓365 영수증-6.png,shadow,canny_30_90,5,30,90,no_quad,0,,2.798
+08,대리석 위 마켓365 영수증-6.png,shadow,canny_80_180,5,80,180,no_quad,0,,1.976
+08,대리석 위 마켓365 영수증-6.png,shadow,canny_120_240,5,120,240,no_quad,0,,1.649
+08,대리석 위 마켓365 영수증-6.png,shadow,blur_1,1,50,150,no_quad,0,,2.693
+08,대리석 위 마켓365 영수증-6.png,shadow,blur_3,3,50,150,no_quad,0,,2.332
+08,대리석 위 마켓365 영수증-6.png,shadow,blur_9,9,50,150,no_quad,0,,1.429
+08,대리석 위 마켓365 영수증-6.png,shadow,blur_15,15,50,150,no_quad,0,,0.275
+09,마켓24 서울역점 구매 영수증-2.png,tilt,default,5,50,150,success,1,0.6989,2.337
+09,마켓24 서울역점 구매 영수증-2.png,tilt,canny_5_15,5,5,15,success,1,0.6989,25.493
+09,마켓24 서울역점 구매 영수증-2.png,tilt,canny_15_45,5,15,45,success,1,0.6989,13.729
+09,마켓24 서울역점 구매 영수증-2.png,tilt,canny_30_90,5,30,90,success,1,0.6989,2.716
+09,마켓24 서울역점 구매 영수증-2.png,tilt,canny_80_180,5,80,180,success,1,0.6989,2.205
+09,마켓24 서울역점 구매 영수증-2.png,tilt,canny_120_240,5,120,240,success,1,0.6989,2.036
+09,마켓24 서울역점 구매 영수증-2.png,tilt,blur_1,1,50,150,success,1,0.6989,3.957
+09,마켓24 서울역점 구매 영수증-2.png,tilt,blur_3,3,50,150,success,1,0.6989,2.415
+09,마켓24 서울역점 구매 영수증-2.png,tilt,blur_9,9,50,150,success,1,0.6989,1.724
+09,마켓24 서울역점 구매 영수증-2.png,tilt,blur_15,15,50,150,success,1,0.6989,0.606
+10,중앙병원 진료 신청서-5.png,shadow,default,5,50,150,unverifiable,1,,3.221
+10,중앙병원 진료 신청서-5.png,shadow,canny_5_15,5,5,15,unverifiable,1,,22.12
+10,중앙병원 진료 신청서-5.png,shadow,canny_15_45,5,15,45,unverifiable,1,,9.707
+10,중앙병원 진료 신청서-5.png,shadow,canny_30_90,5,30,90,unverifiable,1,,5.401
+10,중앙병원 진료 신청서-5.png,shadow,canny_80_180,5,80,180,unverifiable,1,,2.78
+10,중앙병원 진료 신청서-5.png,shadow,canny_120_240,5,120,240,unverifiable,1,,2.332
+10,중앙병원 진료 신청서-5.png,shadow,blur_1,1,50,150,unverifiable,1,,6.743
+10,중앙병원 진료 신청서-5.png,shadow,blur_3,3,50,150,unverifiable,1,,4.143
+10,중앙병원 진료 신청서-5.png,shadow,blur_9,9,50,150,unverifiable,1,,2.153
+10,중앙병원 진료 신청서-5.png,shadow,blur_15,15,50,150,unverifiable,1,,0.496
+11,책상 위 진단서와 파란 펜-5.png,complex,default,5,50,150,unverifiable,0,,6.504
+11,책상 위 진단서와 파란 펜-5.png,complex,canny_5_15,5,5,15,unverifiable,0,,8.752
+11,책상 위 진단서와 파란 펜-5.png,complex,canny_15_45,5,15,45,unverifiable,0,,7.597
+11,책상 위 진단서와 파란 펜-5.png,complex,canny_30_90,5,30,90,unverifiable,0,,7.022
+11,책상 위 진단서와 파란 펜-5.png,complex,canny_80_180,5,80,180,unverifiable,0,,6.3
+11,책상 위 진단서와 파란 펜-5.png,complex,canny_120_240,5,120,240,unverifiable,0,,5.634
+11,책상 위 진단서와 파란 펜-5.png,complex,blur_1,1,50,150,unverifiable,0,,6.889
+11,책상 위 진단서와 파란 펜-5.png,complex,blur_3,3,50,150,unverifiable,0,,6.746
+11,책상 위 진단서와 파란 펜-5.png,complex,blur_9,9,50,150,unverifiable,0,,5.07
+11,책상 위 진단서와 파란 펜-5.png,complex,blur_15,15,50,150,unverifiable,0,,0.885
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,default,5,50,150,success,1,0.1643,8.846
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,canny_5_15,5,5,15,success,1,0.1643,9.567
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,canny_15_45,5,15,45,success,1,0.352,9.103
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,canny_30_90,5,30,90,success,1,0.1643,8.872
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,canny_80_180,5,80,180,success,1,0.1643,8.83
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,canny_120_240,5,120,240,success,1,0.1643,8.748
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,blur_1,1,50,150,success,1,0.1118,8.878
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,blur_3,3,50,150,success,1,0.1118,8.988
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,blur_9,9,50,150,success,1,0.1643,7.782
+12,컴퓨터 비전 문서 스캐너 테스트 페이지-1.png,easy,blur_15,15,50,150,no_quad,0,,3.459
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,default,5,50,150,success,1,0.3156,4.755
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,canny_5_15,5,5,15,success,1,0.3156,15.635
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,canny_15_45,5,15,45,success,1,0.3156,6.076
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,canny_30_90,5,30,90,success,1,0.3156,4.758
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,canny_80_180,5,80,180,success,1,0.3156,4.721
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,canny_120_240,5,120,240,success,1,0.3156,4.664
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,blur_1,1,50,150,success,1,0.3156,4.82
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,blur_3,3,50,150,success,1,0.3156,4.761
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,blur_9,9,50,150,success,1,0.2893,4.508
+13,코디마트 한국어 영수증 flat-lay-2.png,easy,blur_15,15,50,150,success,1,0.2893,3.321
+14,코디세이 동료평가 운영 안내문-3.png,tilt,default,5,50,150,unverifiable,1,,4.553
+14,코디세이 동료평가 운영 안내문-3.png,tilt,canny_5_15,5,5,15,unverifiable,1,,12.449
+14,코디세이 동료평가 운영 안내문-3.png,tilt,canny_15_45,5,15,45,unverifiable,1,,6.444
+14,코디세이 동료평가 운영 안내문-3.png,tilt,canny_30_90,5,30,90,unverifiable,1,,4.733
+14,코디세이 동료평가 운영 안내문-3.png,tilt,canny_80_180,5,80,180,unverifiable,1,,4.455
+14,코디세이 동료평가 운영 안내문-3.png,tilt,canny_120_240,5,120,240,unverifiable,1,,4.026
+14,코디세이 동료평가 운영 안내문-3.png,tilt,blur_1,1,50,150,unverifiable,1,,4.91
+14,코디세이 동료평가 운영 안내문-3.png,tilt,blur_3,3,50,150,unverifiable,1,,4.632
+14,코디세이 동료평가 운영 안내문-3.png,tilt,blur_9,9,50,150,unverifiable,0,,2.976
+14,코디세이 동료평가 운영 안내문-3.png,tilt,blur_15,15,50,150,unverifiable,0,,0.697
+15,코디세이 랩 홍길동 명함-3.png,tilt,default,5,50,150,wrong_corners,1,11.161,3.585
+15,코디세이 랩 홍길동 명함-3.png,tilt,canny_5_15,5,5,15,wrong_corners,1,11.161,18.062
+15,코디세이 랩 홍길동 명함-3.png,tilt,canny_15_45,5,15,45,wrong_corners,1,11.161,10.75
+15,코디세이 랩 홍길동 명함-3.png,tilt,canny_30_90,5,30,90,wrong_corners,1,11.161,5.964
+15,코디세이 랩 홍길동 명함-3.png,tilt,canny_80_180,5,80,180,wrong_corners,1,7.9146,2.293
+15,코디세이 랩 홍길동 명함-3.png,tilt,canny_120_240,5,120,240,wrong_corners,1,11.161,1.319
+15,코디세이 랩 홍길동 명함-3.png,tilt,blur_1,1,50,150,wrong_corners,1,11.0399,7.021
+15,코디세이 랩 홍길동 명함-3.png,tilt,blur_3,3,50,150,wrong_corners,1,11.0399,5.028
+15,코디세이 랩 홍길동 명함-3.png,tilt,blur_9,9,50,150,wrong_corners,1,7.9146,1.085
+15,코디세이 랩 홍길동 명함-3.png,tilt,blur_15,15,50,150,wrong_corners,1,7.7835,0.483
+16,패턴 매트 위 배송 운송장-6.png,complex,default,5,50,150,success,1,0.6282,11.339
+16,패턴 매트 위 배송 운송장-6.png,complex,canny_5_15,5,5,15,success,1,0.6282,18.984
+16,패턴 매트 위 배송 운송장-6.png,complex,canny_15_45,5,15,45,success,1,0.6282,16.805
+16,패턴 매트 위 배송 운송장-6.png,complex,canny_30_90,5,30,90,success,1,0.6282,14.05
+16,패턴 매트 위 배송 운송장-6.png,complex,canny_80_180,5,80,180,success,1,0.6282,9.418
+16,패턴 매트 위 배송 운송장-6.png,complex,canny_120_240,5,120,240,success,1,0.6282,6.232
+16,패턴 매트 위 배송 운송장-6.png,complex,blur_1,1,50,150,success,1,0.6282,15.838
+16,패턴 매트 위 배송 운송장-6.png,complex,blur_3,3,50,150,success,1,0.6282,13.148
+16,패턴 매트 위 배송 운송장-6.png,complex,blur_9,9,50,150,success,1,0.6282,6.482
+16,패턴 매트 위 배송 운송장-6.png,complex,blur_15,15,50,150,success,1,0.6282,1.015
+17,프로그램 참가 신청서 문서-3.png,tilt,default,5,50,150,unverifiable,1,,3.39
+17,프로그램 참가 신청서 문서-3.png,tilt,canny_5_15,5,5,15,unverifiable,1,,19.858
+17,프로그램 참가 신청서 문서-3.png,tilt,canny_15_45,5,15,45,unverifiable,1,,12.146
+17,프로그램 참가 신청서 문서-3.png,tilt,canny_30_90,5,30,90,unverifiable,1,,7.433
+17,프로그램 참가 신청서 문서-3.png,tilt,canny_80_180,5,80,180,unverifiable,1,,2.414
+17,프로그램 참가 신청서 문서-3.png,tilt,canny_120_240,5,120,240,unverifiable,1,,1.788
+17,프로그램 참가 신청서 문서-3.png,tilt,blur_1,1,50,150,unverifiable,1,,9.758
+17,프로그램 참가 신청서 문서-3.png,tilt,blur_3,3,50,150,unverifiable,1,,5.637
+17,프로그램 참가 신청서 문서-3.png,tilt,blur_9,9,50,150,unverifiable,1,,1.392
+17,프로그램 참가 신청서 문서-3.png,tilt,blur_15,15,50,150,unverifiable,1,,0.448
+18,한국어 교육과정 신청서 양식-1.png,other,default,5,50,150,unverifiable,1,,5.576
+18,한국어 교육과정 신청서 양식-1.png,other,canny_5_15,5,5,15,unverifiable,1,,5.715
+18,한국어 교육과정 신청서 양식-1.png,other,canny_15_45,5,15,45,unverifiable,1,,5.602
+18,한국어 교육과정 신청서 양식-1.png,other,canny_30_90,5,30,90,unverifiable,1,,5.593
+18,한국어 교육과정 신청서 양식-1.png,other,canny_80_180,5,80,180,unverifiable,1,,5.565
+18,한국어 교육과정 신청서 양식-1.png,other,canny_120_240,5,120,240,unverifiable,1,,5.54
+18,한국어 교육과정 신청서 양식-1.png,other,blur_1,1,50,150,unverifiable,1,,5.593
+18,한국어 교육과정 신청서 양식-1.png,other,blur_3,3,50,150,unverifiable,1,,5.64
+18,한국어 교육과정 신청서 양식-1.png,other,blur_9,9,50,150,unverifiable,1,,5.059
+18,한국어 교육과정 신청서 양식-1.png,other,blur_15,15,50,150,unverifiable,0,,1.963
+19,현실적인 한국어 검사 보고서-2.png,shadow,default,5,50,150,wrong_corners,1,22.3165,3.811
+19,현실적인 한국어 검사 보고서-2.png,shadow,canny_5_15,5,5,15,wrong_corners,1,22.3165,20.76
+19,현실적인 한국어 검사 보고서-2.png,shadow,canny_15_45,5,15,45,success,1,0.2967,10.358
+19,현실적인 한국어 검사 보고서-2.png,shadow,canny_30_90,5,30,90,wrong_corners,1,22.3165,6.011
+19,현실적인 한국어 검사 보고서-2.png,shadow,canny_80_180,5,80,180,wrong_corners,1,22.3165,3.484
+19,현실적인 한국어 검사 보고서-2.png,shadow,canny_120_240,5,120,240,wrong_corners,1,22.3165,2.923
+19,현실적인 한국어 검사 보고서-2.png,shadow,blur_1,1,50,150,success,1,0.1359,8.003
+19,현실적인 한국어 검사 보고서-2.png,shadow,blur_3,3,50,150,wrong_corners,1,22.3165,5.036
+19,현실적인 한국어 검사 보고서-2.png,shadow,blur_9,9,50,150,wrong_corners,1,22.3165,2.455
+19,현실적인 한국어 검사 보고서-2.png,shadow,blur_15,15,50,150,wrong_corners,1,22.3165,0.671
+20,홍길동 교육 이수 확인서-5.png,easy,default,5,50,150,success,1,0.0973,3.252
+20,홍길동 교육 이수 확인서-5.png,easy,canny_5_15,5,5,15,success,1,0.0973,7.26
+20,홍길동 교육 이수 확인서-5.png,easy,canny_15_45,5,15,45,success,1,0.0973,3.348
+20,홍길동 교육 이수 확인서-5.png,easy,canny_30_90,5,30,90,success,1,0.0973,3.303
+20,홍길동 교육 이수 확인서-5.png,easy,canny_80_180,5,80,180,success,1,0.0973,3.213
+20,홍길동 교육 이수 확인서-5.png,easy,canny_120_240,5,120,240,success,1,0.3296,2.671
+20,홍길동 교육 이수 확인서-5.png,easy,blur_1,1,50,150,success,1,0.15,3.238
+20,홍길동 교육 이수 확인서-5.png,easy,blur_3,3,50,150,success,1,0.0973,3.272
+20,홍길동 교육 이수 확인서-5.png,easy,blur_9,9,50,150,success,1,0.1684,2.845
+20,홍길동 교육 이수 확인서-5.png,easy,blur_15,15,50,150,no_quad,0,,0.944

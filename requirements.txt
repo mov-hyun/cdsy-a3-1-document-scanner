@@ -1,0 +1,5 @@
+opencv-python>=4.5
+numpy>=1.20
+matplotlib>=3.3
+# PDF 내보내기용
+Pillow>=9

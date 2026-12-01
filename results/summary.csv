@@ -1,0 +1,7 @@
+condition,total,success,failure,unverifiable,eligible,confirmed_pct_of_all,success_pct_of_eligible
+other,2,0,0,2,0,0.0,
+shadow,4,0,2,2,2,0.0,0.0
+complex,6,2,0,4,2,33.33,100.0
+easy,4,4,0,0,4,100.0,100.0
+tilt,4,1,1,2,2,25.0,50.0
+ALL,20,7,3,10,10,35.0,70.0

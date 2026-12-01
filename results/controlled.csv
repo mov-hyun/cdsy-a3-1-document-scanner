@@ -1,0 +1,21 @@
+document,condition,angle_deg,outcome,max_corner_error_pct,aspect_error_pct,distance_only_aspect_error_pct
+RECEIPT,easy,0,success,0.0,0.0,0.0
+RECEIPT,shadow,0,success,0.0,0.0,0.0
+RECEIPT,tilt,45,success,0.7152,4.03,32.36
+RECEIPT,complex,0,wrong_corners,48.5669,154.57,154.57
+INSPECTION LOG,easy,0,success,0.0831,0.21,0.21
+INSPECTION LOG,shadow,0,success,0.0831,0.21,0.21
+INSPECTION LOG,tilt,50,success,0.5855,3.65,41.67
+INSPECTION LOG,complex,0,wrong_corners,34.2063,69.11,69.11
+DELIVERY NOTE,easy,0,success,0.0898,0.28,0.28
+DELIVERY NOTE,shadow,0,success,0.0898,0.28,0.28
+DELIVERY NOTE,tilt,55,success,0.7168,2.58,51.49
+DELIVERY NOTE,complex,0,wrong_corners,36.6866,3.47,3.47
+LIBRARY CARD,easy,0,success,0.1396,0.0,0.0
+LIBRARY CARD,shadow,0,success,0.1396,0.0,0.0
+LIBRARY CARD,tilt,60,success,0.975,6.51,58.42
+LIBRARY CARD,complex,0,wrong_corners,45.9439,19.25,19.25
+CHECKLIST,easy,0,success,0.0,0.0,0.0
+CHECKLIST,shadow,0,success,0.0,0.0,0.0
+CHECKLIST,tilt,65,success,0.2773,3.41,57.03
+CHECKLIST,complex,0,wrong_corners,35.7168,72.06,72.06
